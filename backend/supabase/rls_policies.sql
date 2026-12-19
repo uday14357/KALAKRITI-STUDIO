@@ -27,6 +27,7 @@ DECLARE
     'inventory_inventorytransaction',
     'orders_order',
     'orders_orderitem',
+    'orders_ordersequence',
     'orders_orderstatushistory',
     'payments_payment',
     'auth_group',

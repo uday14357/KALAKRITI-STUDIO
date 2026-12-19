@@ -90,14 +90,20 @@ USE_SQLITE_FOR_LOCAL_DEV = env_bool("USE_SQLITE_FOR_LOCAL_DEV", False)
 
 if DATABASE_URL:
     is_local_host = any(h in DATABASE_URL for h in ("localhost", "127.0.0.1"))
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=60,
-            conn_health_checks=True,
-            ssl_require=not is_local_host,
-        )
-    }
+    is_vercel = env_bool("VERCEL", False)
+    default_conn_max_age = 0 if is_vercel else 60
+    conn_max_age = int(os.getenv("DB_CONN_MAX_AGE", str(default_conn_max_age)))
+    db_config = dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=conn_max_age,
+        conn_health_checks=True,
+        ssl_require=not is_local_host,
+    )
+    if ":6543" in DATABASE_URL or env_bool("SUPABASE_TRANSACTION_POOLER", False):
+        # Required for psycopg3 + Supabase PgBouncer transaction mode
+        db_config["DISABLE_SERVER_SIDE_CURSORS"] = True
+        db_config.setdefault("OPTIONS", {})["prepare_threshold"] = None
+    DATABASES = {"default": db_config}
     DATABASE_BACKEND_LABEL = "postgresql"
 elif DEBUG and USE_SQLITE_FOR_LOCAL_DEV:
     DATABASES = {
@@ -131,7 +137,11 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"
+        if env_bool("VERCEL", False)
+        else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    },
 }
 
 MEDIA_URL = "/media/"
