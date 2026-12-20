@@ -8,7 +8,7 @@ export default function ProtectedRoute() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-cream">
-        <LoadingState label="Opening Kalakriti Studio..." />
+        <LoadingState label="Opening Pallavi Boutique..." />
       </div>
     )
   }

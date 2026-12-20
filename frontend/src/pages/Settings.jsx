@@ -34,7 +34,7 @@ export default function Settings() {
     if (!user) return
     setProfile({
       full_name: user.full_name || '',
-      boutique_name: user.boutique_name || 'Kalakriti Studio',
+      boutique_name: user.boutique_name || 'Pallavi Boutique',
       tagline: user.tagline || 'Where Tradition Meets Creativity.',
       phone: user.phone || '',
       address: user.address || '',

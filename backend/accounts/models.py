@@ -18,7 +18,7 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
-        extra_fields.setdefault("full_name", "Kalakriti Owner")
+        extra_fields.setdefault("full_name", "Pallavi Boutique Owner")
         return self.create_user(email, password, **extra_fields)
 
 
@@ -26,7 +26,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     id = models.UUIDField(primary_key=True, default=generate_uuid, editable=False)
     email = models.EmailField(unique=True, db_index=True)
     full_name = models.CharField(max_length=150)
-    boutique_name = models.CharField(max_length=180, default="Kalakriti Studio")
+    boutique_name = models.CharField(max_length=180, default="Pallavi Boutique")
     tagline = models.CharField(max_length=255, default="Where Tradition Meets Creativity.")
     phone = models.CharField(max_length=20, blank=True, default="")
     address = models.TextField(blank=True, default="")

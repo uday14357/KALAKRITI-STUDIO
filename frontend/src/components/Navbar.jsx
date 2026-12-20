@@ -19,7 +19,7 @@ function resolvePageTitle(pathname) {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname]
   if (pathname.startsWith('/orders/')) return 'Order Details'
   if (pathname.startsWith('/customers/')) return 'Customer Profile'
-  return 'Kalakriti Studio'
+  return 'Pallavi Boutique'
 }
 
 export default function Navbar({ onMenuClick, onLogout }) {
@@ -162,7 +162,7 @@ export default function Navbar({ onMenuClick, onLogout }) {
             </div>
             <div className="hidden max-w-[140px] sm:block">
               <p className="truncate text-xs font-semibold text-darkbrown">{user?.full_name || 'Owner'}</p>
-              <p className="truncate text-[11px] text-mutedtext">{user?.boutique_name || 'Kalakriti Studio'}</p>
+              <p className="truncate text-[11px] text-mutedtext">{user?.boutique_name || 'Pallavi Boutique'}</p>
             </div>
             <ChevronDown className="hidden h-3.5 w-3.5 text-mutedtext sm:block" />
           </button>

@@ -14,7 +14,7 @@ def health_check(request):
     return Response(
         {
             "status": "ok",
-            "app": "Kalakriti Studio API",
+            "app": "Pallavi Boutique API",
             "database_mode": settings.DATABASE_BACKEND_LABEL,
             "storage_mode": "supabase" if settings.SUPABASE_STORAGE_CONFIGURED else "local_dev_fallback",
         }

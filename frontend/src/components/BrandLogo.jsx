@@ -38,7 +38,7 @@ export default function BrandLogo({ compact = false, light = false }) {
       {!compact && (
         <div className="min-w-0 leading-tight">
           <div className={`font-heading text-lg font-semibold tracking-tight ${light ? 'text-white' : 'text-darkbrown'}`}>
-            Kalakriti Studio
+            Pallavi Boutique
           </div>
           <div className={`truncate text-[11px] ${light ? 'text-white/75' : 'text-mutedtext'}`}>
             Where Tradition Meets Creativity

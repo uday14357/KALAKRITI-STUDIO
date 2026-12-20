@@ -1,4 +1,4 @@
-# Kalakriti Studio
+# Pallavi Boutique
 
 **"Where Tradition Meets Creativity."**
 

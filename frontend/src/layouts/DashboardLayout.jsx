@@ -26,7 +26,7 @@ export default function DashboardLayout() {
           <Outlet />
         </main>
         <footer className="border-t border-softborder/70 px-4 py-4 text-center text-xs text-mutedtext sm:px-6 lg:px-8">
-          Kalakriti Studio · Where Tradition Meets Creativity
+          Pallavi Boutique · Where Tradition Meets Creativity
         </footer>
       </div>
     </div>

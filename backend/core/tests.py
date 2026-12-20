@@ -31,7 +31,7 @@ class KalakritiAPITests(APITestCase):
             email="owner@kalakriti.test",
             password="StrongPassword123!",
             full_name="Ananya Sharma",
-            boutique_name="Kalakriti Studio",
+            boutique_name="Pallavi Boutique",
         )
         self.other_owner = User.objects.create_user(
             email="other@kalakriti.test",
@@ -69,7 +69,7 @@ class KalakritiAPITests(APITestCase):
         # Me endpoint
         resp = self.client.get("/api/auth/me/")
         self.assertEqual(resp.status_code, status.HTTP_200_OK)
-        self.assertEqual(resp.data["user"]["boutique_name"], "Kalakriti Studio")
+        self.assertEqual(resp.data["user"]["boutique_name"], "Pallavi Boutique")
 
         # Logout
         resp = self.client.post("/api/auth/logout/")

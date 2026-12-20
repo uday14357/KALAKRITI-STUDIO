@@ -5,12 +5,12 @@ from accounts.models import User
 
 
 class Command(BaseCommand):
-    help = "Create or update a Kalakriti Studio boutique owner account."
+    help = "Create or update a Pallavi Boutique owner account."
 
     def add_arguments(self, parser):
         parser.add_argument("--email", type=str, help="Owner email address")
         parser.add_argument("--name", type=str, help="Owner full name")
-        parser.add_argument("--boutique", type=str, default="Kalakriti Studio", help="Boutique name")
+        parser.add_argument("--boutique", type=str, default="Pallavi Boutique", help="Boutique name")
         parser.add_argument("--password", type=str, help="Owner password (omit for secure prompt)")
         parser.add_argument("--phone", type=str, default="", help="Owner phone number")
 
@@ -39,7 +39,7 @@ class Command(BaseCommand):
             email=email,
             password=password,
             full_name=name,
-            boutique_name=options["boutique"].strip() or "Kalakriti Studio",
+            boutique_name=options["boutique"].strip() or "Pallavi Boutique",
             phone=options["phone"].strip(),
             is_staff=True,
         )

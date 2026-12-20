@@ -52,7 +52,7 @@ export default function Login() {
             schedules, and payment records from one calm, centralized studio workspace.
           </p>
         </div>
-        <p className="text-xs text-beige/60">Private owner portal · Kalakriti Studio</p>
+        <p className="text-xs text-beige/60">Private owner portal · Pallavi Boutique</p>
       </div>
 
       {/* Right login form */}
@@ -89,7 +89,7 @@ export default function Login() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="owner@kalakritistudio.com"
+                    placeholder="owner@pallaviboutique.com"
                     className="input-field pl-10"
                     required
                   />
